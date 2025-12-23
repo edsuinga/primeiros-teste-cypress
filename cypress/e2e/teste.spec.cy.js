@@ -1,34 +1,33 @@
+import userData from '../fixtures/users/userData.json'
+
+
 describe('teste_de_login', () => {
 
-    const selectorlist_sucesso = {
-      usernameField: '[placeholder=Username]',
-      passwordField: '[placeholder=Password]',
-      loginButton:  '[type=submit]',
-      sectionTitleTopBar: '.oxd-topbar-header-breadcrumb',
+    const selectorlist = {
+      usernameField: '[name=username]',
+      passwordField: '[name=password]',
+      loginButton:  '.oxd-button',
+      sectionTitleTopBar: '.oxd-text--h6',
+      wrongCredentialAlert: "[role='alert']"
+
     }
 
-     const selectorlist_falho ={
-       usernameField: '[autofocus]'
-       passwordField: '[name=password]'
-       loginButton: '.orangehrm-login-button'
-       wrongCredentialAlert: '.oxd-alert-content-text'
-
-     }
 
   it('login sucesso', () => {
     cy.visit('https://opensource-demo.orangehrmlive.com/web/index.php/auth/login')
-   cy.get(selectorlist_sucesso.usernameField) .type("Admin")
-   cy.get(selectorlist_sucesso.passwordField) .type("admin123")
-   cy.get(selectorlist_sucesso.loginButton) .click()
+   cy.get(selectorlist.usernameField) .type(userData.usersucess.username)
+   cy.get(selectorlist.passwordField) .type(userData.usersucess.password)
+   cy.get(selectorlist.loginButton) .click()
    cy.location('pathname').should('equal', '/web/index.php/dashboard/index')
-   cy.get(selectorlist_sucesso.sectionTitleTopBar) .contains('Dashboard')
+   cy.get(selectorlist.sectionTitleTopBar) .contains('Dashboard')
  })
+
  it('login falho', () => {
-    cy.visit('https://opensource-demo.orangehrmlive.com/web/index.php/auth/login')
-   cy.get(selectorlist_falho.usernameField) .type("teste")
-   cy.get(selectorlist_falho.passwordField) .type("teste")
-   cy.get(selectorlist_falho.loginButton) .click()
-   cy.get(selectorlist_falho.wrongCredentialAlert)
+   cy.visit('https://opensource-demo.orangehrmlive.com/web/index.php/auth/login')
+   cy.get(selectorlist.usernameField) .type(userData.userfail.usaname)
+   cy.get(selectorlist.passwordField) .type(userData.userfail.password)
+   cy.get(selectorlist.loginButton) .click()
+   cy.get(selectorlist.wrongCredentialAlert)
    
  })
 })

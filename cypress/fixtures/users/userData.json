@@ -1,0 +1,10 @@
+{
+      "usersucess": {
+        "username": "admin",
+        "password": "admin123"
+      },
+      "userfail": {
+        "usaname": "teste",
+        "password": "teste"
+      }
+    }
