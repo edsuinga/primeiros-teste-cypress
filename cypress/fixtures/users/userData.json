@@ -1,7 +1,14 @@
 {
       "usersucess": {
         "username": "admin",
-        "password": "admin123"
+        "password": "admin123",
+        "firstName": "jordan",
+        "middleName": "ferreira",
+        "lastName": "santos",
+        "employeeId":"3949",
+        "otherId": "12ED",
+        "licenseNumber": "full",
+        "licenseExpiry": "2025-12-30"
       },
       "userfail": {
         "usaname": "teste",
